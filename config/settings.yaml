@@ -1,0 +1,53 @@
+# ============================================================
+# NEXUS Bot — settings.yaml
+# ============================================================
+
+binance:
+  api_key:    "YOUR_BINANCE_API_KEY"
+  api_secret: "YOUR_BINANCE_API_SECRET"
+  testnet:    false   # true = Binance Testnet (safe for testing)
+
+trading:
+  pairs:
+    - BTCUSDT
+    - ETHUSDT
+    - SOLUSDT
+  mode: paper    # paper | live
+
+strategy:
+  type:      ema   # ema | rsi | bb | macd
+  timeframe: 15m
+  params:
+    fast:         12
+    slow:         26
+    trend_filter: true
+
+risk:
+  risk_per_trade_pct:   1.5
+  max_position_pct:    20.0
+  max_open_positions:     5
+  daily_loss_limit_pct:  5.0
+  max_drawdown_pct:     15.0
+  max_consecutive_loss:   5
+  leverage:               1
+  stop_loss_pct:         2.5
+  take_profit_pct:       5.0
+  trailing_stop_pct:     1.0
+  sizing_model:        kelly
+
+backtest:
+  symbol:          BTCUSDT
+  interval:        15m
+  start_date:      "1 Jan, 2024"
+  initial_capital: 10000
+  commission_pct:  0.1
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+
+notifications:
+  telegram:
+    enabled: false
+    bot_token: ""
+    chat_id:   ""
